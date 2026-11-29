@@ -349,7 +349,7 @@ fn render_board_section(lang: Lang, category: board::Category, heading: &str, s:
 function boardSubmit(f) {{
   var d = {{}};
   new FormData(f).forEach(function (v, k) {{ d[k] = v; }});
-  fetch("/e_gov.v1.Board/AddPost", {{ method: "POST", headers: {{ "content-type": "application/json" }}, body: JSON.stringify(d) }})
+  fetch("/e_gov.Board/AddPost", {{ method: "POST", headers: {{ "content-type": "application/json" }}, body: JSON.stringify(d) }})
     .then(function (r) {{ return r.json().then(function (j) {{ if (!r.ok) {{ alert(j.message || "error"); }} else {{ location.href = "/board?lang=" + encodeURIComponent(d.lang || ""); }} }}); }})
     .catch(function () {{ alert("network error"); }});
   return false;
@@ -397,7 +397,7 @@ fn connect_error(status: poem::http::StatusCode, code: &str, message: &str) -> p
         .body(serde_json::json!({ "code": code, "message": message }).to_string())
 }
 
-/// 掲示板への投稿(Connectの単純呼び出し: `POST /e_gov.v1.Board/AddPost`、本文はJSON)。
+/// 掲示板への投稿(Connectの単純呼び出し: `POST /e_gov.Board/AddPost`、本文はJSON)。
 /// 本文はRS-JSONの上限(16KiB・深さ・重複キー拒否)つきで読む。
 #[handler]
 async fn board_add_post(body: poem::Body) -> poem::Response {
@@ -446,7 +446,7 @@ async fn main() -> Result<(), std::io::Error> {
         .at("/realestate", get(realestate))
         .at("/research", get(research_page))
         .at("/board", get(board_page))
-        .at("/e_gov.v1.Board/AddPost", post(board_add_post))
+        .at("/e_gov.Board/AddPost", post(board_add_post))
         .at("/webhook/line", post(line_webhook::line_webhook))
         .at("/healthz", get(healthz));
 
