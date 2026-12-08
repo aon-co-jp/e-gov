@@ -398,7 +398,7 @@ fn connect_error(status: poem::http::StatusCode, code: &str, message: &str) -> p
 }
 
 /// 掲示板への投稿(Connectの単純呼び出し: `POST /e_gov.Board/AddPost`、本文はJSON)。
-/// 本文はRS-JSONの上限(16KiB・深さ・重複キー拒否)つきで読む。
+/// 本文はRJSONの上限(16KiB・深さ・重複キー拒否)つきで読む。
 #[handler]
 async fn board_add_post(body: poem::Body) -> poem::Response {
     use poem::http::StatusCode;
@@ -409,7 +409,7 @@ async fn board_add_post(body: poem::Body) -> poem::Response {
     let Ok(text) = std::str::from_utf8(&bytes) else {
         return connect_error(StatusCode::BAD_REQUEST, "invalid_argument", "body must be UTF-8 JSON");
     };
-    let form: board::NewPostForm = match rust_json::from_str_secure(text, &rust_json::Limits { max_bytes: 16 * 1024, ..Default::default() }) {
+    let form: board::NewPostForm = match rjson::from_str_secure(text, &rjson::Limits { max_bytes: 16 * 1024, ..Default::default() }) {
         Ok(f) => f,
         Err(_) => return connect_error(StatusCode::BAD_REQUEST, "invalid_argument", "invalid JSON body"),
     };
