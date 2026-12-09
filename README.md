@@ -216,3 +216,7 @@ Rust + [Poem](https://github.com/poem-web/poem)。DB非依存・1バイナリ完
 ## 2026-11-29 追記: Versionless(.v1 の即削除) / Versionless: `.v1` removed at once
 **日本語**: 自前APIの名前から `.v1` を外しました(`POST /e_gov.Board/AddPost`)。ページ内の呼び出しも同時に変更済みで、旧名(`.v1`)は404になります。ビルド(WSL、cargo test 28件成功)は成功。**未確認**: 実サーバーでの新旧の実測と本番(VPS)への反映は未実施(反映時はサーバーとページを同時に入れ替えること)。
 **English**: `.v1` was removed from our own API name (`POST /e_gov.Board/AddPost`); the in-page callers were changed together, and the old `.v1` name now returns 404. Built in WSL (cargo test 28件成功). **Unverified**: live old/new measurements and the production (VPS) swap are not done (swap the server and the page together).
+
+## 2026-12-09 依存更新 / Dependency update
+**日本語**: url 2.5.9・serde_json 1.0.157 へ lock を更新(RUSTSEC-2026-0592/0649/0650/0659)。cargo check 成功。本番の入れ替えは未実施。
+**English**: Updated lockfiles to url 2.5.9 and serde_json 1.0.157. cargo check passes. No production swap yet.
