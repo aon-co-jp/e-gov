@@ -279,13 +279,13 @@ name = "e-gov-server"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "base64 0.23.1",
  "hmac",
  "once_cell",
  "poem",
  "pulldown-cmark",
  "reqwest",
  "rjson",
+ "rstd-base64",
  "serde",
  "serde_json",
  "sha2",
@@ -1369,6 +1369,11 @@ dependencies = [
  "quote",
  "syn 3.0.9",
 ]
+
+[[package]]
+name = "rstd-base64"
+version = "0.1.0"
+source = "git+https://github.com/aon-co-jp/RStd#05d65c80b9732e72384e8e45190301c534f22ed2"
 
 [[package]]
 name = "rustc-hash"
